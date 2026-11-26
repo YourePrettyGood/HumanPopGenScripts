@@ -41,7 +41,7 @@ filenum==1&&FNR==1{
    for (i=1; i<=NF; i++) {
       cols[$i]=i;
    };
-   if (!("SampleID" in cols && popcol in cols)) {
+   if (!(samplecol in cols && popcol in cols)) {
       print "Metadata file "FILE" is missing one or more of the expected columns: "samplecol" and "popcol". Please check that you input the correct file. Quitting." > "/dev/stderr";
       exit 3;
    };
