@@ -16,6 +16,14 @@
 #       If set to "SOURCEFIND", the first column's name will be "Recipient", otherwise
 #       it will be "indnames" like the input.
 BEGIN{
+   if (length(precision) == 0) {
+      precision=3;
+   };
+   precision=int(precision);
+   if (precision < 0) {
+      print "Invalid precision ("precision") specified, must be non-negative integer. Quitting." > "/dev/stderr";
+      exit 2;
+   };
    n_hap=0;
    n_ind=0;
    n_pop=0;
@@ -88,11 +96,12 @@ END{
    };
    printf "\n";
    #Output the chunk length lines, one per individual:
+   chunkfmt=sprintf(" %%.%uf", precision);
    for (i in indorder) {
       printf "%s", i;
       for (p in poporder) {
          #We hard-code 3 digits of precision after the decimal, since that's the input precision:
-         printf " %.3f", chunklens[i, p];
+         printf chunkfmt, chunklens[i, p];
       };
       printf "\n";
    };
