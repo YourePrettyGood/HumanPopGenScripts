@@ -14,8 +14,8 @@
 #Furthermore, each sample painting is supposed to start with a 1-based index
 # of the painting, but SparsePainter entirely forgets this prepended index.
 #We need to pass the painting file in twice, as the first pass needs to
-# count the number of haplotypes to set nsamples in the initial line, which
-# we wouldn't know at the start without a first pass.
+# count the number of paintings per haplotype to set nsamples in the initial
+# line, which we wouldn't know at the start without a first pass.
 BEGIN{
    FS=" ";
    OFS=FS;
@@ -51,7 +51,9 @@ FNR<NR&&FNR==1{
       print "Somehow the input has different numbers of paintings per sample/haplotype ("n_paint_per_smpl" on average). Quitting." > "/dev/stderr";
       exit 4;
    };
-   print "EM_iter = NA (N_e = NA / copy_prop = NA / mutation = NA / mutationGLOBAL = NA), nsamples = "nsmpl", N_e_start = NA, region_size = NA, haplotype dataset = NA, genmap dataset = NA, pop-list dataset = NA, id-label dataset = NA";
+   #Very confusingly, nsamples needs to be set to the number of paintings
+   # per individual/sample:
+   print "EM_iter = NA (N_e = NA / copy_prop = NA / mutation = NA / mutationGLOBAL = NA), nsamples = "n_paint_per_smpl", N_e_start = NA, region_size = NA, haplotype dataset = NA, genmap dataset = NA, pop-list dataset = NA, id-label dataset = NA";
 }
 FNR<NR{
    if (NF == 1) {

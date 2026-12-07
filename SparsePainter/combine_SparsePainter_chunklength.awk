@@ -14,7 +14,8 @@
 #Options:
 # dest: The destination for the output file, which determines the first column's name.
 #       If set to "SOURCEFIND", the first column's name will be "Recipient", otherwise
-#       it will be "indnames" like the input.
+#       it will be "indnames" like the input. "GLOBETROTTER" and "fastGLOBETROTTER"
+#       are aliases for "SOURCEFIND" here in that they give the same result.
 BEGIN{
    if (length(precision) == 0) {
       precision=3;
@@ -86,7 +87,7 @@ BEGIN{
 END{
    PROCINFO["sorted_in"]="@val_num_asc";
    #Output the header line:
-   if (dest == "SOURCEFIND") {
+   if (tolower(dest) == "sourcefind" || tolower(dest) == "globetrotter" || tolower(dest) == "fastglobetrotter") {
       printf "Recipient";
    } else {
       printf "indnames";
